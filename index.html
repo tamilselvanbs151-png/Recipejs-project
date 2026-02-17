@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>RecipeJS - Functional Cooking Companion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>RecipeJS</h1>
+
+  <section class="controls">
+    <div>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="easy">Easy</button>
+      <button class="filter-btn" data-filter="medium">Medium</button>
+      <button class="filter-btn" data-filter="hard">Hard</button>
+      <button class="filter-btn" data-filter="quick">Quick</button>
+    </div>
+
+    <div>
+      <button class="sort-btn active" data-sort="none">Default</button>
+      <button class="sort-btn" data-sort="name">Name (A–Z)</button>
+      <button class="sort-btn" data-sort="time">Time</button>
+    </div>
+  </section>
+
+  <div id="recipe-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+<div class="search-container">
+  <input type="text" id="search-input" placeholder="Search recipes...">
+  <button id="clear-search" class="hidden">✖</button>
+</div>
+<button class="filter-btn" data-filter="favorites">Favorites</button>
+<p id="recipe-counter">Showing 0 of 0 recipes</p>
+
