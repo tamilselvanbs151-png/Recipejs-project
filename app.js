@@ -334,3 +334,48 @@ const RecipeApp = (function () {
 
 document.addEventListener("DOMContentLoaded", RecipeApp.init);
 
+let searchQuery = "";
+let favorites = JSON.parse(localStorage.getItem("recipeFavorites")) || [];
+let debounceTimer;
+const applySearch = (recipes) => {
+  if (!searchQuery) return recipes;
+
+  const query = searchQuery.toLowerCase();
+
+  return recipes.filter(recipe =>
+    recipe.title.toLowerCase().includes(query) ||
+    recipe.ingredients.some(ingredient =>
+      ingredient.toLowerCase().includes(query)
+    )
+  );
+};
+const toggleFavorite = (id) => {
+  if (favorites.includes(id)) {
+    favorites = favorites.filter(fav => fav !== id);
+  } else {
+    favorites.push(id);
+  }
+
+  localStorage.setItem("recipeFavorites", JSON.stringify(favorites));
+  updateDisplay();
+};
+let filtered = applySearch(recipes);
+filtered = applyFilter(filtered);
+filtered = applySort(filtered);
+
+updateCounter(filtered.length, recipes.length);
+renderRecipes(filtered);
+const updateCounter = (visible, total) => {
+  const counter = document.getElementById("recipe-counter");
+  counter.textContent = `Showing ${visible} of ${total} recipes`;
+};
+searchInput.addEventListener("input", (e) => {
+  clearTimeout(debounceTimer);
+
+  debounceTimer = setTimeout(() => {
+    searchQuery = e.target.value.trim();
+    updateDisplay();
+  }, 300);
+});
+
+

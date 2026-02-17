@@ -45,4 +45,21 @@ button.active {
 .ingredients-container.visible {
   display: block;
 }
+.search-container {
+  margin: 1rem 0;
+}
+
+#search-input {
+  padding: 8px;
+  width: 250px;
+}
+
+.favorite-btn {
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.favorite-btn.active {
+  color: red;
+}
 
